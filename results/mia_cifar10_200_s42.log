@@ -1,0 +1,495 @@
+nohup: ignoring input
+ Using random seed: 42
+============================================================
+MIA ATTACK - PRECISION ONLY (CIFAR10 DATASET)
+Target rounds: 200
+============================================================
+
+  Using device: cuda
+  Dataset: CIFAR10
+  Model type: CNN
+  Unlearn client ID: 9
+
+  Processing LATEST CIFAR10 200-round experiment: CIFAR10_CNN_20260813_113722_Linf_per_round_rounds_200_clip_based
+
+==================================================
+Loading CIFAR10 Data
+==================================================
+Files already downloaded and verified
+  Loaded 10 clients
+  Test dataset size: 10000
+
+============================================================
+PROCESSING EXPERIMENT: CIFAR10_CNN_20260813_113722_Linf_per_round_rounds_200_clip_based
+============================================================
+
+  Loading models from: experiment_cifar10_200_rounds/CIFAR10_CNN_20260813_113722_Linf_per_round_rounds_200_clip_based
+  Detected dataset: CIFAR10
+  Detected training rounds: 200
+  Will evaluate retrained models at rounds: [50, 100, 200]
+  ✓ Loaded original_T.pt
+  ✓ Loaded scratch_T.pt
+  ✓ Loaded unlearned_eps_2.pt
+  ✓ Loaded unlearned_eps_3.pt
+  ✓ Loaded unlearned_eps_1.pt
+  ✓ Loaded unlearned_eps_4.pt
+  ✓ Loaded unlearned_eps_5.pt
+  ✓ Loaded retrained model: ε=1, round=100
+  ✓ Loaded retrained model: ε=1, round=200
+  ✓ Loaded retrained model: ε=1, round=50
+  ✓ Loaded retrained model: ε=5, round=100
+  ✓ Loaded retrained model: ε=4, round=100
+  ✓ Loaded retrained model: ε=2, round=200
+  ✓ Loaded retrained model: ε=2, round=100
+  ✓ Loaded retrained model: ε=5, round=200
+  ✓ Loaded retrained model: ε=4, round=50
+  ✓ Loaded retrained model: ε=5, round=50
+  ✓ Loaded retrained model: ε=2, round=50
+  ✓ Loaded retrained model: ε=3, round=100
+  ✓ Loaded retrained model: ε=3, round=50
+  ✓ Loaded retrained model: ε=4, round=200
+  ✓ Loaded retrained model: ε=3, round=200
+
+  Experiment Details:
+    Dataset: CIFAR10
+    Training rounds: 200
+    Evaluation rounds for retrained models: [50, 100, 200]
+
+   MIA Configuration (Precision Only):
+    Shadow model: ORIGINAL FedAvg model
+    Device: cuda
+
+============================================================
+1. ORIGINAL MODEL (Baseline - should have high precision)
+============================================================
+
+  Evaluating Original_Model...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 50000
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2000
+    Train samples: 48000, Test samples: 12000
+
+==================================================
+Training XGBoost Attack Model
+==================================================
+    Train accuracy: 1.0000, Test accuracy: 0.7941
+    Precision: 0.8333
+
+============================================================
+2. SCRATCH MODEL (Trained without client 9)
+============================================================
+
+  Evaluating Scratch_Model...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5040
+
+============================================================
+3. UNLEARNED MODELS (Each Epsilon)
+   Expected precision ~0.50 if unlearning successful
+============================================================
+
+  --- Unlearned Model ε=1 ---
+
+  Evaluating Unlearned_ε=1...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5035
+
+  --- Unlearned Model ε=2 ---
+
+  Evaluating Unlearned_ε=2...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.4942
+
+  --- Unlearned Model ε=3 ---
+
+  Evaluating Unlearned_ε=3...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5092
+
+  --- Unlearned Model ε=4 ---
+
+  Evaluating Unlearned_ε=4...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5008
+
+  --- Unlearned Model ε=5 ---
+
+  Evaluating Unlearned_ε=5...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5005
+
+============================================================
+4. RETRAINED MODELS
+   Evaluation rounds: [50, 100, 200]
+============================================================
+
+  --- Retrained Models ε=1 ---
+
+    Evaluating model after 50 rounds...
+
+  Evaluating Retrained_ε=1_round_50...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5046
+      Precision: 0.5046
+
+    Evaluating model after 100 rounds...
+
+  Evaluating Retrained_ε=1_round_100...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5133
+      Precision: 0.5133
+
+    Evaluating model after 200 rounds...
+
+  Evaluating Retrained_ε=1_round_200...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5259
+      Precision: 0.5259
+
+  --- Retrained Models ε=2 ---
+
+    Evaluating model after 50 rounds...
+
+  Evaluating Retrained_ε=2_round_50...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5053
+      Precision: 0.5053
+
+    Evaluating model after 100 rounds...
+
+  Evaluating Retrained_ε=2_round_100...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5090
+      Precision: 0.5090
+
+    Evaluating model after 200 rounds...
+
+  Evaluating Retrained_ε=2_round_200...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5195
+      Precision: 0.5195
+
+  --- Retrained Models ε=3 ---
+
+    Evaluating model after 50 rounds...
+
+  Evaluating Retrained_ε=3_round_50...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5047
+      Precision: 0.5047
+
+    Evaluating model after 100 rounds...
+
+  Evaluating Retrained_ε=3_round_100...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5092
+      Precision: 0.5092
+
+    Evaluating model after 200 rounds...
+
+  Evaluating Retrained_ε=3_round_200...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5155
+      Precision: 0.5155
+
+  --- Retrained Models ε=4 ---
+
+    Evaluating model after 50 rounds...
+
+  Evaluating Retrained_ε=4_round_50...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5084
+      Precision: 0.5084
+
+    Evaluating model after 100 rounds...
+
+  Evaluating Retrained_ε=4_round_100...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5146
+      Precision: 0.5146
+
+    Evaluating model after 200 rounds...
+
+  Evaluating Retrained_ε=4_round_200...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5174
+      Precision: 0.5174
+
+  --- Retrained Models ε=5 ---
+
+    Evaluating model after 50 rounds...
+
+  Evaluating Retrained_ε=5_round_50...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5067
+      Precision: 0.5067
+
+    Evaluating model after 100 rounds...
+
+  Evaluating Retrained_ε=5_round_100...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5109
+      Precision: 0.5109
+
+    Evaluating model after 200 rounds...
+
+  Evaluating Retrained_ε=5_round_200...
+
+==================================================
+Preparing Attack Dataset using ORIGINAL FedAvg Model
+==================================================
+    MEMBER samples: 44470
+    NON-MEMBER samples: 10000
+    Scale pos weight: 0.2249
+    Train samples: 43576, Test samples: 10894
+
+  ✓ Loaded attack model from cache
+    Precision: 0.5229
+      Precision: 0.5229
+
+============================================================
+PRECISION RESULTS SUMMARY (CIFAR10 Dataset - 200 Rounds)
+============================================================
+
+  According to the paper:
+    - Precision ~0.50 = Successful unlearning
+    - Precision >0.70 = Data still identifiable
+--------------------------------------------------------------------------------
+
+  Model Type              | ε | Round | Precision
+  ─────────────────────────────────────────────────
+  Original (FedAvg)    | -   | -     | 0.8333
+  Scratch              | -   | -     | 0.5040
+  Unlearned            | 1   | -     | 0.5035
+  Unlearned            | 2   | -     | 0.4942
+  Unlearned            | 3   | -     | 0.5092
+  Unlearned            | 4   | -     | 0.5008
+  Unlearned            | 5   | -     | 0.5005
+  Retrained            | 1   | 50    | 0.5046
+  Retrained            | 1   | 100   | 0.5133
+  Retrained            | 1   | 200   | 0.5259
+  Retrained            | 2   | 50    | 0.5053
+  Retrained            | 2   | 100   | 0.5090
+  Retrained            | 2   | 200   | 0.5195
+  Retrained            | 3   | 50    | 0.5047
+  Retrained            | 3   | 100   | 0.5092
+  Retrained            | 3   | 200   | 0.5155
+  Retrained            | 4   | 50    | 0.5084
+  Retrained            | 4   | 100   | 0.5146
+  Retrained            | 4   | 200   | 0.5174
+  Retrained            | 5   | 50    | 0.5067
+  Retrained            | 5   | 100   | 0.5109
+  Retrained            | 5   | 200   | 0.5229
+
+  ✓ Saved results to: experiment_cifar10_200_rounds/CIFAR10_CNN_20260813_113722_Linf_per_round_rounds_200_clip_based/mia_precision_results_CIFAR10_200rounds.csv
+
+============================================================
+INTERPRETATION
+============================================================
+  ✅ Original Model: Precision=0.8333 → Attack works (expected)
+  ✅ Unlearned ε=1: Precision=0.5035 → SUCCESSFUL UNLEARNING
+  ✅ Unlearned ε=2: Precision=0.4942 → SUCCESSFUL UNLEARNING
+  ✅ Unlearned ε=3: Precision=0.5092 → SUCCESSFUL UNLEARNING
+  ✅ Unlearned ε=4: Precision=0.5008 → SUCCESSFUL UNLEARNING
+  ✅ Unlearned ε=5: Precision=0.5005 → SUCCESSFUL UNLEARNING
+  ✅ Retrained ε=1 (round 50): Precision=0.5046 → SUCCESSFUL
+  ✅ Retrained ε=1 (round 100): Precision=0.5133 → SUCCESSFUL
+  ✅ Retrained ε=1 (round 200): Precision=0.5259 → SUCCESSFUL
+  ✅ Retrained ε=2 (round 50): Precision=0.5053 → SUCCESSFUL
+  ✅ Retrained ε=2 (round 100): Precision=0.5090 → SUCCESSFUL
+  ✅ Retrained ε=2 (round 200): Precision=0.5195 → SUCCESSFUL
+  ✅ Retrained ε=3 (round 50): Precision=0.5047 → SUCCESSFUL
+  ✅ Retrained ε=3 (round 100): Precision=0.5092 → SUCCESSFUL
+  ✅ Retrained ε=3 (round 200): Precision=0.5155 → SUCCESSFUL
+  ✅ Retrained ε=4 (round 50): Precision=0.5084 → SUCCESSFUL
+  ✅ Retrained ε=4 (round 100): Precision=0.5146 → SUCCESSFUL
+  ✅ Retrained ε=4 (round 200): Precision=0.5174 → SUCCESSFUL
+  ✅ Retrained ε=5 (round 50): Precision=0.5067 → SUCCESSFUL
+  ✅ Retrained ε=5 (round 100): Precision=0.5109 → SUCCESSFUL
+  ✅ Retrained ε=5 (round 200): Precision=0.5229 → SUCCESSFUL
+
+  ✅ MIA Attack (Precision Only) completed!

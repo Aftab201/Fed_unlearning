@@ -1,0 +1,472 @@
+nohup: ignoring input
+ Using random seed: 42
+============================================================
+FEDERATED LEARNING WITH UNLEARNING (50 ROUNDS, 200-ROUND BUDGET)
+============================================================
+
+DATASET INFORMATION:
+  Dataset: CIFAR-10 Object Recognition
+  Source: Krizhevsky, 2009
+  Size: 32x32 RGB, 50k train / 10k test
+  Classes: 10
+
+NOISE CALCULATION METHOD:
+  Using CLIPPING-BASED noise: d = 2 * η * ΣC_i
+
+CLIPPING BUDGET CONFIGURATION:
+  Total budget C (for 200 rounds): 10
+  Actual training rounds: 50
+  Clipping budget used for unlearning: sum of first 50 rounds
+
+EXPERIMENT CONFIGURATION:
+  Model: CNN
+  Clients: 10, Rounds: 50, Unlearn client: 9
+  Local epochs (training): 5
+  Local epochs (retraining): 5
+  Aggregation: Clients send gradients, server applies learning rate
+
+[SETUP]
+  Experiment directory: experiment_cifar10_50_rounds_iid/CIFAR10_CNN_20260818_190327_Linf_per_round_rounds_50_clip_based
+  Training Clipping: PER-ROUND PROFILE
+    Total budget C (for 200 rounds): 10
+    Tflip: 120, k1: 10, k2: 5
+    Fraction: 0.4
+
+============================================================
+CLIPPING PROFILE SUMMARY
+============================================================
+  Total budget C: 10.0000
+  Rounds: 200
+  Flip round: 120
+  k1: 10, k2: 5
+  Fraction: 0.4
+  C/Tmax: 0.050000
+  Cmin: 0.020000
+  a1: 0.019356
+  a2: 0.008455
+  Sum of clipping values: 10.000000
+  Difference from budget: -1.776357e-15
+============================================================
+
+  Clipping budget for 50 rounds: 3.5480 (for reference)
+  ✓ Clipping profile plot saved to: experiment_cifar10_50_rounds_iid/CIFAR10_CNN_20260818_190327_Linf_per_round_rounds_50_clip_based/training_clipping_profile.png
+  ✓ Clipping profile saved to: experiment_cifar10_50_rounds_iid/CIFAR10_CNN_20260818_190327_Linf_per_round_rounds_50_clip_based/training_clipping_values.csv
+    Equivalent constant C: 0.0500 (for reference)
+
+  Retraining Configuration:
+    Retraining rounds to evaluate: [1, 25, 50]
+    Retraining learning rate: 0.01
+    Retraining local epochs: 5
+    Gradient clipping during retraining: ENABLED (same as training)
+    Clipping budget for retraining: calculated over 200 rounds
+  Distance Ratio Norm: Linf
+  Weighting Scheme: uniform
+  Distance Ratios: False
+  Retrain Experiment: True
+============================================================
+  ✓ Saved: config.csv
+
+============================================================
+STEP 1: DATA PREPARATION
+============================================================
+Files already downloaded and verified
+
+  DATA DISTRIBUTION AMONG CLIENTS:
+  ----------------------------------------------------------------------
+  Client | Total | Class Distribution (0-9)
+  ----------------------------------------------------------------------
+       0 |  4754 | 739(15.5%) 516(10.9%) 471( 9.9%) 377( 7.9%) 495(10.4%) 467( 9.8%) 385( 8.1%) 321( 6.8%) 509(10.7%) 474(10.0%) 
+       1 |  6153 | 551( 9.0%) 269( 4.4%) 974(15.8%) 650(10.6%) 653(10.6%) 955(15.5%) 660(10.7%) 397( 6.5%) 459( 7.5%) 585( 9.5%) 
+       2 |  4764 | 450( 9.4%) 522(11.0%) 390( 8.2%) 659(13.8%) 367( 7.7%) 610(12.8%) 334( 7.0%) 404( 8.5%) 626(13.1%) 402( 8.4%) 
+       3 |  4159 | 452(10.9%) 549(13.2%) 376( 9.0%) 251( 6.0%) 432(10.4%) 458(11.0%) 378( 9.1%) 463(11.1%) 394( 9.5%) 406( 9.8%) 
+       4 |  5989 | 594( 9.9%) 458( 7.6%) 587( 9.8%) 875(14.6%) 732(12.2%) 512( 8.5%) 613(10.2%) 457( 7.6%) 502( 8.4%) 659(11.0%) 
+       5 |  4738 | 320( 6.8%) 322( 6.8%) 402( 8.5%) 689(14.5%) 417( 8.8%) 431( 9.1%) 504(10.6%) 634(13.4%) 518(10.9%) 501(10.6%) 
+       6 |  4505 | 344( 7.6%) 640(14.2%) 348( 7.7%) 296( 6.6%) 396( 8.8%) 287( 6.4%) 676(15.0%) 505(11.2%) 550(12.2%) 463(10.3%) 
+       7 |  4115 | 236( 5.7%) 439(10.7%) 445(10.8%) 473(11.5%) 387( 9.4%) 446(10.8%) 279( 6.8%) 553(13.4%) 445(10.8%) 412(10.0%) 
+       8 |  5154 | 609(11.8%) 685(13.3%) 400( 7.8%) 272( 5.3%) 611(11.9%) 417( 8.1%) 707(13.7%) 511( 9.9%) 389( 7.5%) 553(10.7%) 
+       9 |  5669 | 705(12.4%) 600(10.6%) 607(10.7%) 458( 8.1%) 510( 9.0%) 417( 7.4%) 464( 8.2%) 755(13.3%) 608(10.7%) 545( 9.6%) 
+  ----------------------------------------------------------------------
+
+  ✓ 10 clients prepared
+  ✓ Test set: 10000 samples
+  ✓ Training set: 50000 samples
+
+============================================================
+STEP 2: CREATE INITIAL MODEL
+============================================================
+  Trainer using device: cuda
+  Aggregation: WEIGHTED AVERAGE (by client dataset size)
+  Optimized storage: Only storing gradients needed for unlearning
+    - Unlearned client (ID=9)
+    - Average of gradients from all other clients
+  ✓ Model: CIFAR10_CNN
+  ✓ Parameters: 62,050
+
+  EVALUATING INITIAL MODEL:
+    Training loss (client 0): 2.301305
+    Test loss: 2.304575
+    Random guessing accuracy: 0.1000 (baseline)
+    Initial test accuracy: 0.1117
+
+============================================================
+COMPUTING INITIAL MODEL LOSSES FOR UNLEARNING
+============================================================
+
+  Initial model loss (before any training): 2.304575
+    F(w_initial) [initial original model loss] = 2.304575
+    F(w*_initial) [initial scratch model loss] = 2.304575
+  ✓ Saved: initial_model_loss.csv
+  ✓ Saved: initial_model.pt
+
+============================================================
+STEP 3: TRAINING ORIGINAL MODEL (ALL CLIENTS) - 50 ROUNDS
+============================================================
+
+--- ORIGINAL MODEL TRAINING (CIFAR10 dataset, CNN model, 5 local epochs) ---
+--- Aggregation: WEIGHTED AVERAGE (by client dataset size) ---
+--- Optimized storage: Only storing gradients needed for unlearning ---
+    Round 1: lr=0.01, C=0.071990
+    Round 10: lr=0.01, C=0.071647
+    Round  10: Accuracy = 0.5060
+    Round 20: lr=0.01, C=0.071238
+    Round  20: Accuracy = 0.5459
+    Round 30: lr=0.01, C=0.070796
+    Round  30: Accuracy = 0.5751
+    Round 40: lr=0.01, C=0.070311
+    Round  40: Accuracy = 0.5956
+    Round 50: lr=0.01, C=0.069776
+  ✓ Stored final model (round 50)
+    Round  50: Accuracy = 0.6093
+
+  ✓ Original model training complete
+  ✓ Final accuracy: 0.6093
+  ✓ Saved: model_losses.csv
+  ✓ Saved: original_T.pt
+  ✓ Saved: training_clipping_values_used.csv
+
+============================================================
+STEP 4: TRAINING SCRATCH MODEL (WITHOUT CLIENT 9) - 50 ROUNDS
+============================================================
+
+--- SCRATCH MODEL TRAINING (without client 9, 5 local epochs) ---
+    Round 1: lr=0.01, C=0.071990
+    Round 10: lr=0.01, C=0.071647
+    Round  10: Accuracy = 0.5065
+    Round 20: lr=0.01, C=0.071238
+    Round  20: Accuracy = 0.5492
+    Round 30: lr=0.01, C=0.070796
+    Round  30: Accuracy = 0.5837
+    Round 40: lr=0.01, C=0.070311
+    Round  40: Accuracy = 0.6034
+    Round 50: lr=0.01, C=0.069776
+  ✓ Stored final model (round 50)
+    Round  50: Accuracy = 0.6115
+
+  ✓ Scratch model training complete
+  ✓ Final accuracy: 0.6115
+  ✓ Saved: model_losses.csv
+  ✓ Saved: scratch_T.pt
+
+============================================================
+STEP 5: UNLEARNING EXPERIMENTS
+============================================================
+Using exact gradient-based formulas from the paper:
+  δ_i = (η/n)[ (1/(n-1)) Σ_{j≠i_u} g_j - g_{i_u} ]
+  p_i = ||g_global_i||² / Σ||g_global_j||² (using SUM of client gradients)
+  Sensitivity: d = 2 * η * ΣC_i (where ΣC_i is sum of first 50 rounds)
+  w̃ = w - Σ p_i · δ_i
+  w_u = w̃ + z
+------------------------------------------------------------
+
+==================================================
+UNLEARNING WITH SCHEME: uniform
+==================================================
+
+----------------------------------------
+ε = 5 - uniform
+----------------------------------------
+
+  Unlearning with ε = 5, at round T = 50:
+    Rounds considered: 50
+    Noise calculation method: CLIPPING-BASED: d = 2 * η * ΣC_i = 2 * 0.01 * 3.5480
+    Clipping stats (C_i): min=0.069776, max=0.071990, avg=0.070960
+    Total clipping budget ΣC_i = 3.547978
+    d (sensitivity) = 0.070960
+    Weighting scheme: uniform
+    σ = 0.074829
+
+  Results:
+    Noise-free unlearned model (BEFORE adding noise):
+      Accuracy: 0.6092, Train Loss: 1.117513, Test Loss: 1.088547
+    Unlearned model (WITH noise):
+      Accuracy: 0.2481, Train Loss: 2.427631, Test Loss: 2.349099
+    Distance to scratch (noisy): 0.5463
+    Distance to scratch (NOISE-FREE): 0.5174
+  ✓ Saved: unlearned_eps_5_uniform.pt
+  ✓ Saved: unlearned_no_noise_eps_5_uniform.pt
+
+----------------------------------------
+ε = 1 - uniform
+----------------------------------------
+
+  Unlearning with ε = 1, at round T = 50:
+    Rounds considered: 50
+    Noise calculation method: CLIPPING-BASED: d = 2 * η * ΣC_i = 2 * 0.01 * 3.5480
+    Clipping stats (C_i): min=0.069776, max=0.071990, avg=0.070960
+    Total clipping budget ΣC_i = 3.547978
+    d (sensitivity) = 0.070960
+    Weighting scheme: uniform
+    σ = 0.347741
+
+  Results:
+    Noise-free unlearned model (BEFORE adding noise):
+      Accuracy: 0.6092, Train Loss: 1.124706, Test Loss: 1.088547
+    Unlearned model (WITH noise):
+      Accuracy: 0.1086, Train Loss: 4.937249, Test Loss: 4.924002
+    Distance to scratch (noisy): 1.6096
+    Distance to scratch (NOISE-FREE): 0.5174
+  ✓ Saved: unlearned_eps_1_uniform.pt
+  ✓ Saved: unlearned_no_noise_eps_1_uniform.pt
+  ✓ Saved: unlearning_results.csv
+  ✓ Saved: noise_free_to_scratch_distances.csv
+  ✓ Saved: noise_free_to_scratch_distances.png
+
+============================================================
+STEP 7: RETRAINING EXPERIMENTS
+============================================================
+NOTE: Retraining uses gradient clipping (same as training)
+      No model normalization applied
+      Retraining rounds to evaluate: [1, 25, 50]
+============================================================
+  DEBUG: Clean models for epsilons: [5, 1]
+
+============================================================
+RETRAINING EXPERIMENTS (FEDERATED LEARNING WITH WEIGHTED AVERAGE)
+============================================================
+Retraining rounds to evaluate: [1, 25, 50]
+Learning rate: 0.01
+Local epochs per round: 5
+Aggregation: WEIGHTED AVERAGE (by client dataset size)
+IMPORTANT: Excluding client 9 from retraining
+
+Retraining clipping: DISABLED (from RETRAIN_CLIP_GRADIENTS=False)
+
+NOTE: Scratch model is NOT retrained - used as fixed baseline: 0.6115
+
+  DEBUG: filtered_models keys: [5, 1]
+
+--------------------------------------------------
+Retraining ε = 5 model (NO CLIPPING, WITH NORMALIZATION)
+--------------------------------------------------
+
+    ONE-TIME MODEL NORMALIZATION BEFORE RETRAINING (L-infinity norm):
+        Model Linf norm before normalization: 1.270756
+        ✓ Model normalized: Linf norm 1.270756 → 1.000000 (scale=0.786933)
+        Accuracy after normalization: 0.2468
+        ✓ Saved normalized model: experiment_cifar10_50_rounds_iid/CIFAR10_CNN_20260818_190327_Linf_per_round_rounds_50_clip_based/retrained_eps_5_normalized_before.pt
+
+    RETRAINING WITH FEDERATED LEARNING (WEIGHTED AVERAGE):
+      Rounds: 50, Local epochs: 5, Clients: 9/10
+      Aggregation: WEIGHTED AVERAGE (by client dataset size)
+      Method: Clients send total parameter updates, server applies updates
+      Gradient clipping: DISABLED
+
+      Client weights (by dataset size):
+        Client 0: 0.1072
+        Client 1: 0.1388
+        Client 2: 0.1075
+        Client 3: 0.0938
+        Client 4: 0.1351
+        Client 5: 0.1069
+        Client 6: 0.1016
+        Client 7: 0.0928
+        Client 8: 0.1163
+      Round   1: lr=0.01, CLIPPING=DISABLED
+        Avg update (WEIGHTED) sent to server: Linf norm = 0.325757, L2 norm = 2.332482
+        Total parameter change after round 1: 6.202872
+        ✓ Model parameters updated successfully
+      Round   1: Accuracy = 0.5304
+      Round   2: lr=0.01, CLIPPING=DISABLED
+      Round   3: lr=0.01, CLIPPING=DISABLED
+      Round   4: lr=0.01, CLIPPING=DISABLED
+      Round   5: lr=0.01, CLIPPING=DISABLED
+      Round   6: lr=0.01, CLIPPING=DISABLED
+      Round   7: lr=0.01, CLIPPING=DISABLED
+      Round   8: lr=0.01, CLIPPING=DISABLED
+      Round   9: lr=0.01, CLIPPING=DISABLED
+      Round  10: lr=0.01, CLIPPING=DISABLED
+        Avg update (WEIGHTED) sent to server: Linf norm = 0.049009, L2 norm = 0.633367
+      Round  11: lr=0.01, CLIPPING=DISABLED
+      Round  12: lr=0.01, CLIPPING=DISABLED
+      Round  12: Accuracy = 0.6053
+        ✓ Saved model at round 12: experiment_cifar10_50_rounds_iid/CIFAR10_CNN_20260818_190327_Linf_per_round_rounds_50_clip_based/retrained_eps_5_round_12.pt
+      Round  13: lr=0.01, CLIPPING=DISABLED
+      Round  14: lr=0.01, CLIPPING=DISABLED
+      Round  15: lr=0.01, CLIPPING=DISABLED
+      Round  16: lr=0.01, CLIPPING=DISABLED
+      Round  17: lr=0.01, CLIPPING=DISABLED
+      Round  18: lr=0.01, CLIPPING=DISABLED
+      Round  19: lr=0.01, CLIPPING=DISABLED
+      Round  20: lr=0.01, CLIPPING=DISABLED
+        Avg update (WEIGHTED) sent to server: Linf norm = 0.027178, L2 norm = 0.602813
+      Round  21: lr=0.01, CLIPPING=DISABLED
+      Round  22: lr=0.01, CLIPPING=DISABLED
+      Round  23: lr=0.01, CLIPPING=DISABLED
+      Round  24: lr=0.01, CLIPPING=DISABLED
+      Round  25: lr=0.01, CLIPPING=DISABLED
+      Round  25: Accuracy = 0.6328
+        ✓ Saved model at round 25: experiment_cifar10_50_rounds_iid/CIFAR10_CNN_20260818_190327_Linf_per_round_rounds_50_clip_based/retrained_eps_5_round_25.pt
+      Round  26: lr=0.01, CLIPPING=DISABLED
+      Round  27: lr=0.01, CLIPPING=DISABLED
+      Round  28: lr=0.01, CLIPPING=DISABLED
+      Round  29: lr=0.01, CLIPPING=DISABLED
+      Round  30: lr=0.01, CLIPPING=DISABLED
+        Avg update (WEIGHTED) sent to server: Linf norm = 0.030341, L2 norm = 0.597500
+      Round  31: lr=0.01, CLIPPING=DISABLED
+      Round  32: lr=0.01, CLIPPING=DISABLED
+      Round  33: lr=0.01, CLIPPING=DISABLED
+      Round  34: lr=0.01, CLIPPING=DISABLED
+      Round  35: lr=0.01, CLIPPING=DISABLED
+      Round  36: lr=0.01, CLIPPING=DISABLED
+      Round  37: lr=0.01, CLIPPING=DISABLED
+      Round  38: lr=0.01, CLIPPING=DISABLED
+      Round  39: lr=0.01, CLIPPING=DISABLED
+      Round  40: lr=0.01, CLIPPING=DISABLED
+        Avg update (WEIGHTED) sent to server: Linf norm = 0.021876, L2 norm = 0.611715
+      Round  41: lr=0.01, CLIPPING=DISABLED
+      Round  42: lr=0.01, CLIPPING=DISABLED
+      Round  43: lr=0.01, CLIPPING=DISABLED
+      Round  44: lr=0.01, CLIPPING=DISABLED
+      Round  45: lr=0.01, CLIPPING=DISABLED
+      Round  46: lr=0.01, CLIPPING=DISABLED
+      Round  47: lr=0.01, CLIPPING=DISABLED
+      Round  48: lr=0.01, CLIPPING=DISABLED
+      Round  49: lr=0.01, CLIPPING=DISABLED
+      Round  50: lr=0.01, CLIPPING=DISABLED
+        Avg update (WEIGHTED) sent to server: Linf norm = 0.022568, L2 norm = 0.616040
+      Round  50: Accuracy = 0.6607
+        ✓ Saved model at round 50: experiment_cifar10_50_rounds_iid/CIFAR10_CNN_20260818_190327_Linf_per_round_rounds_50_clip_based/retrained_eps_5_round_50.pt
+  ✓ Saved: retrained_eps_5.pt
+    ✓ ε=5, rounds=1: acc=0.5304, scratch=0.6115, gap=0.0811
+    ✓ ε=5, rounds=12: acc=0.6053, scratch=0.6115, gap=0.0062
+    ✓ ε=5, rounds=25: acc=0.6328, scratch=0.6115, gap=-0.0213
+    ✓ ε=5, rounds=50: acc=0.6607, scratch=0.6115, gap=-0.0492
+
+--------------------------------------------------
+Retraining ε = 1 model (NO CLIPPING, WITH NORMALIZATION)
+--------------------------------------------------
+
+    ONE-TIME MODEL NORMALIZATION BEFORE RETRAINING (L-infinity norm):
+        Model Linf norm before normalization: 1.613096
+        ✓ Model normalized: Linf norm 1.613096 → 1.000000 (scale=0.619926)
+        Accuracy after normalization: 0.1151
+        ✓ Saved normalized model: experiment_cifar10_50_rounds_iid/CIFAR10_CNN_20260818_190327_Linf_per_round_rounds_50_clip_based/retrained_eps_1_normalized_before.pt
+
+    RETRAINING WITH FEDERATED LEARNING (WEIGHTED AVERAGE):
+      Rounds: 50, Local epochs: 5, Clients: 9/10
+      Aggregation: WEIGHTED AVERAGE (by client dataset size)
+      Method: Clients send total parameter updates, server applies updates
+      Gradient clipping: DISABLED
+
+      Client weights (by dataset size):
+        Client 0: 0.1072
+        Client 1: 0.1388
+        Client 2: 0.1075
+        Client 3: 0.0938
+        Client 4: 0.1351
+        Client 5: 0.1069
+        Client 6: 0.1016
+        Client 7: 0.0928
+        Client 8: 0.1163
+      Round   1: lr=0.01, CLIPPING=DISABLED
+        Avg update (WEIGHTED) sent to server: Linf norm = 0.331174, L2 norm = 2.433829
+        Total parameter change after round 1: 7.381417
+        ✓ Model parameters updated successfully
+      Round   1: Accuracy = 0.2798
+      Round   2: lr=0.01, CLIPPING=DISABLED
+      Round   3: lr=0.01, CLIPPING=DISABLED
+      Round   4: lr=0.01, CLIPPING=DISABLED
+      Round   5: lr=0.01, CLIPPING=DISABLED
+      Round   6: lr=0.01, CLIPPING=DISABLED
+      Round   7: lr=0.01, CLIPPING=DISABLED
+      Round   8: lr=0.01, CLIPPING=DISABLED
+      Round   9: lr=0.01, CLIPPING=DISABLED
+      Round  10: lr=0.01, CLIPPING=DISABLED
+        Avg update (WEIGHTED) sent to server: Linf norm = 0.054784, L2 norm = 0.729141
+      Round  11: lr=0.01, CLIPPING=DISABLED
+      Round  12: lr=0.01, CLIPPING=DISABLED
+      Round  12: Accuracy = 0.4560
+        ✓ Saved model at round 12: experiment_cifar10_50_rounds_iid/CIFAR10_CNN_20260818_190327_Linf_per_round_rounds_50_clip_based/retrained_eps_1_round_12.pt
+      Round  13: lr=0.01, CLIPPING=DISABLED
+      Round  14: lr=0.01, CLIPPING=DISABLED
+      Round  15: lr=0.01, CLIPPING=DISABLED
+      Round  16: lr=0.01, CLIPPING=DISABLED
+      Round  17: lr=0.01, CLIPPING=DISABLED
+      Round  18: lr=0.01, CLIPPING=DISABLED
+      Round  19: lr=0.01, CLIPPING=DISABLED
+      Round  20: lr=0.01, CLIPPING=DISABLED
+        Avg update (WEIGHTED) sent to server: Linf norm = 0.062776, L2 norm = 0.647081
+      Round  21: lr=0.01, CLIPPING=DISABLED
+      Round  22: lr=0.01, CLIPPING=DISABLED
+      Round  23: lr=0.01, CLIPPING=DISABLED
+      Round  24: lr=0.01, CLIPPING=DISABLED
+      Round  25: lr=0.01, CLIPPING=DISABLED
+      Round  25: Accuracy = 0.5084
+        ✓ Saved model at round 25: experiment_cifar10_50_rounds_iid/CIFAR10_CNN_20260818_190327_Linf_per_round_rounds_50_clip_based/retrained_eps_1_round_25.pt
+      Round  26: lr=0.01, CLIPPING=DISABLED
+      Round  27: lr=0.01, CLIPPING=DISABLED
+      Round  28: lr=0.01, CLIPPING=DISABLED
+      Round  29: lr=0.01, CLIPPING=DISABLED
+      Round  30: lr=0.01, CLIPPING=DISABLED
+        Avg update (WEIGHTED) sent to server: Linf norm = 0.022867, L2 norm = 0.597198
+      Round  31: lr=0.01, CLIPPING=DISABLED
+      Round  32: lr=0.01, CLIPPING=DISABLED
+      Round  33: lr=0.01, CLIPPING=DISABLED
+      Round  34: lr=0.01, CLIPPING=DISABLED
+      Round  35: lr=0.01, CLIPPING=DISABLED
+      Round  36: lr=0.01, CLIPPING=DISABLED
+      Round  37: lr=0.01, CLIPPING=DISABLED
+      Round  38: lr=0.01, CLIPPING=DISABLED
+      Round  39: lr=0.01, CLIPPING=DISABLED
+      Round  40: lr=0.01, CLIPPING=DISABLED
+        Avg update (WEIGHTED) sent to server: Linf norm = 0.021769, L2 norm = 0.572934
+      Round  41: lr=0.01, CLIPPING=DISABLED
+      Round  42: lr=0.01, CLIPPING=DISABLED
+      Round  43: lr=0.01, CLIPPING=DISABLED
+      Round  44: lr=0.01, CLIPPING=DISABLED
+      Round  45: lr=0.01, CLIPPING=DISABLED
+      Round  46: lr=0.01, CLIPPING=DISABLED
+      Round  47: lr=0.01, CLIPPING=DISABLED
+      Round  48: lr=0.01, CLIPPING=DISABLED
+      Round  49: lr=0.01, CLIPPING=DISABLED
+      Round  50: lr=0.01, CLIPPING=DISABLED
+        Avg update (WEIGHTED) sent to server: Linf norm = 0.024534, L2 norm = 0.550426
+      Round  50: Accuracy = 0.5690
+        ✓ Saved model at round 50: experiment_cifar10_50_rounds_iid/CIFAR10_CNN_20260818_190327_Linf_per_round_rounds_50_clip_based/retrained_eps_1_round_50.pt
+  ✓ Saved: retrained_eps_1.pt
+    ✓ ε=1, rounds=1: acc=0.2798, scratch=0.6115, gap=0.3317
+    ✓ ε=1, rounds=12: acc=0.4560, scratch=0.6115, gap=0.1555
+    ✓ ε=1, rounds=25: acc=0.5084, scratch=0.6115, gap=0.1031
+    ✓ ε=1, rounds=50: acc=0.5690, scratch=0.6115, gap=0.0425
+
+  ✓ Saved: retraining_results.csv
+
+✓ Retraining experiments complete
+
+============================================================
+EXPERIMENT COMPLETE - SUMMARY
+============================================================
+
+  All results saved to: experiment_cifar10_50_rounds_iid/CIFAR10_CNN_20260818_190327_Linf_per_round_rounds_50_clip_based
+
+  KEY RESULTS:
+    Dataset: CIFAR10
+    Model: CNN
+    Training rounds: 50 (clipping budget calculated over 200 rounds)
+    Noise calculation: clip_based
+    Aggregation: Clients send gradients, server applies learning rate
+    Original model accuracy: 0.6093
+    Scratch model accuracy: 0.6115
+    Initial loss (used for noise): 2.304575
+    Retraining: Completed (results in retraining_results.csv)
+    Retraining evaluation rounds: [1, 25, 50]
