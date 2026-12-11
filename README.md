@@ -66,7 +66,7 @@ Main parameters:
 
 | Parameter | Meaning |
 |---|---|
-| `DATASET`, `MODEL_TYPE` | `MNIST` / `CIFAR10` / `USPS` / `SVHN`; `CNN` / `ResNet18` |
+| `DATASET`, `MODEL_TYPE` | `MNIST` / `CIFAR10` / `USPS`; `CNN` |
 | `NUM_CLIENTS`, `UNLEARN_ID` | Number of clients; the client to unlearn |
 | `DIRICHLET_ALPHA` | Non-IID level (small = more heterogeneous) |
 | `TRAIN_ROUNDS`, `LOCAL_EPOCHS`, `LEARNING_RATE`, `BATCH_SIZE` | Federated training |
