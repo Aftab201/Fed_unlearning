@@ -117,7 +117,30 @@ The script evaluates the original, scratch, unlearned (each ε) and retrained mo
 `--latest` searches only folders named exactly `experiment_<dataset>_<T>_rounds`, so pass the experiment path explicitly when `SAVE_DIR` has a different name.
 
 ---
+## Privacy-preserving FU benchmarks (`ppfu/`)
 
+The `ppfu/` folder contains the code and benchmarks for **privacy-preserving federated unlearning (PPFU)**. They build on the fault-tolerant secure aggregation (FTSA) protocol of Mansouri et al. ("Learning from Failures: Secure and Fault-Tolerant Aggregation for Federated Learning", ACSAC 2022).
+
+### Installation
+
+Install this part by following the instructions in the FTSA repository: <https://github.com/MohamadMansouri/fault-tolerant-secure-agg>.
+
+In short (Python > 3.8):
+
+```bash
+cd ppfu
+virtualenv .venv                  # or: python3 -m venv .venv
+source .venv/bin/activate
+python setup.py build
+python setup.py install
+pip install notebook              # only needed for the Jupyter notebooks
+```
+
+Use a **separate virtual environment** from the one for the main experiments, so the two sets of dependencies don't conflict.
+
+### Running
+
+See the FTSA repository for how to run the notebooks (`ftsa/jupyter_nbs`) and the benchmarks (`ftsa/benchmarks`).
 ## Reproducibility
 
 - Seeds: `RANDOM_SEED = 42` (torch / numpy). The data split always uses `np.random.seed(42)`.
