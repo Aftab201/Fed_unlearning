@@ -7,7 +7,7 @@ This repository contains the code for the experiments in our submission. It cove
 3. **Retraining** of the unlearned models on the remaining clients, which measures recovery toward the scratch model.
 4. **Membership inference attack (MIA)** (Shokri et al., 2017; XGBoost attack model), which checks whether the unlearned client's data can still be identified.
 
-Supported datasets are MNIST, CIFAR-10, USPS and SVHN. Supported model is CNN per dataset.
+Supported datasets are MNIST, CIFAR-10 and USPS. Supported model is CNN per dataset.
 
 ---
 
